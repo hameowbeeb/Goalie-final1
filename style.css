@@ -1,0 +1,523 @@
+:root {
+    --primary-orange: #FF8E6E; 
+    --bg-yellow: #FFF9C4;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #FFF9C4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Rubik';
+}
+
+.hidden { display: none !important; }
+
+.mobile-screen {
+    width: 375px;
+    height: 667px;
+    background-color: var(--bg-yellow);
+    border: 8px solid var(--primary-orange);
+    border-radius: 40px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.bg-items {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+    opacity: 0.1;
+    z-index: 0;
+}
+
+/* [1] หัวข้อ */
+.header-area {
+    position: absolute;
+    top: 140px;
+    width: 100%;
+    z-index: 10;
+}
+
+.goalie-text {
+    fill: var(--primary-orange);
+    font-size: 70px;
+    filter: 
+        drop-shadow(5px 5px 0px #812c2c);
+}
+
+/* [2] ตะกร้าและเหรียญ */
+.visual-area {
+    position: absolute;
+    top: 240px;
+    width: 100%;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    z-index: 5;
+}
+
+.basket-img {
+    width: 250px;
+    position: absolute;
+    bottom: 1;
+    z-index: 8;
+}
+
+/* เหรียญ */
+.coin-1 { 
+    position: absolute;
+    width: 90px;
+    z-index: 0;
+    top: -5px; 
+    left: 110px; 
+    transform: rotate(-20deg); 
+}
+
+.coin-2 { 
+    position: absolute;
+    width: 100px;
+    z-index: 2;
+    top: -20px; 
+    left: 150px; 
+    transform: rotate(30deg); 
+}
+
+.coin-3 { 
+    position: absolute;
+    width: 60px;
+    z-index: 1;
+    top: -20px; 
+    left: 130px; 
+    transform: rotate(-30deg); 
+}
+
+/* [3] ดาว */
+.star {
+    position: absolute;
+    top: 460px; /* ขยับขึ้นลงที่นี่ */
+    width: 100%;
+    text-align: center;
+    color: #FFD700;
+    font-size: 40px;
+    z-index: 5;
+}
+
+/* [4] ปุ่ม  */
+.btn-start {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--primary-orange);
+    color: white;
+    border: none;
+    
+    /* ล็อคความกว้างขั้นต่ำไว้ กรอบจะได้ไม่หดหรือขยายตามความยาวตัวอักษร */
+    min-width: 220px; 
+    padding: 15px 30px;
+    
+    /* ล็อคความหนาของตัวอักษรไว้ที่นี่ที่เดียว */
+    font-weight: 900 !important; 
+    
+    font-size: 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 0px #E57373;
+    transition: all 0.1s;
+    z-index: 5;
+    white-space: nowrap;
+}
+
+.btn-start:active {
+    transform: translate(-50%, 4px);
+    box-shadow: 0 4px 0px #d46342;
+}
+
+/* --- ส่วนหัวข้อหน้า 2 --- */
+.header-area-s2 {
+    position: absolute;
+    top: 120px; /* ขยับขึ้น-ลง ตรงนี้ */
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+}
+
+.title-s2 {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 900;
+    font-size: 42px; /* ปรับขนาดความใหญ่ตรงนี้ */
+    color: var(--primary-orange);
+    line-height: 1.1;
+    margin-bottom: 5px;
+    filter: drop-shadow(4px 4px 0px #812c2c);
+}
+
+/* --- กลุ่มปุ่มตัวเลือก --- */
+.button-group {
+    position: absolute;
+    top: 290px; /* ขยับกลุ่มปุ่มขึ้น-ลง ตรงนี้ */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px; /* ระยะห่างระหว่างปุ่มบนกับล่าง */
+    z-index: 10;
+}
+
+.btn-choice {
+    background-color: var(--primary-orange);
+    color: white;
+    border: none;
+    width: 220px; /* ความกว้างของปุ่ม */
+    height: 100px; /* ความสูงของปุ่ม */
+    border-radius: 35px; /* ความโค้งมนตามรูป */
+    font-family: 'Rubik', sans-serif;
+    font-weight: 900;
+    font-size: 24px;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 6px 0px #d46342; /* เงา 3D */
+    transition: all 0.1s;
+}
+
+.btn-choice:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0px #d46342;
+}
+
+.mascotcapi {
+    position: absolute;
+    top: 240px;
+    width: 100%;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    z-index: 5;
+}
+
+.capi-1 { 
+    position: absolute;
+    width: 200px;
+    z-index: 0;
+    top: 220px; 
+    left: 200px; 
+    transform: rotate(0deg); 
+}
+
+.capi-2 { 
+    position: absolute;
+    width: 400px;
+    z-index: 0;
+    top: -90px; 
+    left: -15px; 
+    transform: rotate(0deg); 
+}
+
+
+/* เพิ่มเติม: ปรับปรุงหน้าจอ Screen ให้ทับกันพอดี */
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.lang-button {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    z-index: 100;
+    background-color: #FF8E6E; 
+    color: #FFF9C4;
+    border: 3px solid #FF8E6E;
+    box-shadow: inset 0 0 0 3px #FFF9C4;
+    width: 65px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Rubik', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.1s;
+}
+.lang-button:active { 
+    transform: scale(0.95); }
+
+/* การตั้งค่าหน้าจอให้เลื่อนได้ (Scrollable) */
+#auto-scene, #manual-scene {
+    overflow-y: auto;
+    padding-bottom: 50px;
+}
+
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100px 20px 40px; /* เว้นที่ด้านบนให้ปุ่มภาษา */
+}
+
+/* หัวข้อ Leave it to us */
+.title-auto {
+    color: #FF8E6E;
+    font-size: 34px;
+    font-weight: 900;
+    margin-bottom: 30px;
+    text-align: center;
+    filter: drop-shadow(4px 4px 0px #812c2c);
+}
+
+/* การ์ดสีส้ม */
+.input-card {
+    background-color: #FF8E6E;
+    width: 100%;
+    max-width: 320px;
+    border-radius: 40px;
+    padding: 30px 20px;
+    border: 2px solid #333;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+/* ป้ายชื่อ Input (สีเขียวนวล) */
+.input-label {
+    background-color: #f0fbd0;
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 20px;
+    border: 1px solid #333;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* ช่องกรอกข้อมูล (สีเหลืองอ่อน) */
+.input-field {
+    width: 100%;
+    background-color: #f9fecf;
+    border: 1px solid #333;
+    border-radius: 20px;
+    padding: 10px 15px;
+    font-size: 16px;
+    outline: none;
+    font-family: 'Mitr', sans-serif;
+}
+
+/* ตกแต่ง Dropdown */
+.select-style {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23333%22%20d%3D%22M7%2010l5%205%205-5z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+}
+
+/* ปุ่ม Calculate */
+.btn-calculate {
+    display: block;
+    margin: 20px auto 0;
+    background-color: #f9fecf;
+    color: #FF8E6E;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 35px;
+    font-size: 24px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 0px #d46342;
+    transition: 0.1s;
+}
+
+.btn-calculate:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0px #FF8E6E;
+}
+
+.btn-back {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    z-index: 110;
+    background-color: #f9fecf;
+    color: #FF8E6E;
+    border: 3px solid #FF8E6E;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0px #FF8E6E;
+    transition: 0.1s;
+    padding-bottom: 7px; /* ลองปรับ 2px - 8px เพื่อดันลูกศรขึ้นข้างบน */
+    padding-right: 4px;  /* ลองปรับ 2px - 6px เพื่อดันลูกศรไปทางซ้าย */
+    box-sizing: border-box; 
+}
+
+.btn-back:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0px #FF8E6E;
+}
+
+/* --- สไตล์หน้า Calculated --- */
+#calculated-scene {
+    background-color: var(--bg-yellow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calculated-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 150px; /* ระยะห่างระหว่างหัวข้อกับปุ่ม (ลองปรับได้) */
+}
+
+/* หัวข้อ Calculated! */
+.title-calculated {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 900;
+    font-size: 40px;
+    color: var(--primary-orange);
+    text-align: center;
+    margin-top: -220px; /* ขยับหัวข้อขึ้นด้านบน */
+    filter: drop-shadow(4px 4px 0px #812c2c);
+}
+
+/* ปุ่ม See Results (ใช้สไตล์เดียวกับ btn-start) */
+#btn-see-results {
+    /* คุณสามารถปรับแต่งได้ถ้าต้องการ */
+    bottom: 60px; /* ขยับปุ่มลงด้านล่าง (ลองปรับได้) */
+}
+
+/* คอนเทนเนอร์หลักของหน้าสรุปผล */
+#result-scene {
+    background-color: #FFF9C4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 90px; /* เพิ่มระยะจากขอบบน */
+}
+
+/* หัวข้อ "สรุปผล" สีส้มโค้งมน */
+.summary-header-badge {
+    background-color: #FF845B;
+    color: white;
+    font-family: 'Rubik', sans-serif;
+    font-size: 28px;
+    padding: 10px 60px;
+    border-radius: 40px;
+    border: 2px solid #333;
+    margin-bottom: 50px;
+}
+
+/* การ์ดสีส้มขนาดใหญ่ */
+.result-card-container {
+    background-color: #FF845B;
+    width: 85%;
+    padding: 30px 20px; /* ลด padding ซ้ายขวาจาก 65px เหลือ 20px ตามที่เคยคุยกัน */
+    border-radius: 40px;
+    border: 2px solid #333;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch; /* ให้แถวข้อความยืดเต็มความกว้าง */
+    gap: 10px;
+    margin-top: 50px; /* เพิ่มระยะห่างเพื่อให้มีที่ว่างสำหรับมาสคอตตรงกลาง */
+    position: relative; 
+}
+
+.summary-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed rgba(255,255,255,0.3);
+    padding: 10px 0;
+    /* มั่นใจว่ากว้างเต็ม 100% ของการ์ดที่เหลือจาก padding */
+    width: 100%; 
+}
+
+.summary-label {
+    color: white;
+    font-size: 15px;
+    text-align: left;
+    /* ช่วยให้หัวข้อมีพื้นที่ฝั่งซ้าย */
+    flex: 1; 
+}
+
+.summary-value {
+    color: white;
+    font-size: 16px;
+    text-align: right;
+    font-weight: bold;
+    /* ป้องกันตัวเลขตกบรรทัด */
+    white-space: nowrap; 
+}
+
+/* บรรทัดสุดท้ายที่เน้นเป็นพิเศษ */
+.summary-row.highlight {
+    margin-top: 10px;
+}
+
+/* ปุ่มสีเหลืองอ่อนด้านล่าง */
+.btn-save-yellow {
+    background-color: #FEF9C3;
+    color: #FF845B;
+    font-family: 'Rubik', sans-serif;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 12px;
+    border-radius: 35px;
+    border: 1px solid #333;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.btn-save-yellow:active {
+    transform: scale(0.95);
+}
+
+/* --- สไตล์สำหรับเหรียญโปรยแบบ Global --- */
+.coin-container {
+    position: absolute;
+    z-index: 0;
+    top: -50px;
+    pointer-events: none;
+}
+
+/* เพิ่มส่วนนี้เพื่อให้เหรียญที่ร่วงเลยขอบล่างมือถือถูกตัดทิ้ง ไม่โผล่ออกมาข้างนอก */
+.mobile-screen {
+    position: relative;
+    overflow: hidden;
+}
+
+.coin-img {
+    width: 60px;
+    height: 60px;
+    opacity: 1;
+}
+
+@keyframes falling {
+    0% { top: -50px; transform: rotate(0deg); }
+    100% { top: 100%; transform: rotate(var(--rotate-to, 720deg)); }
+}

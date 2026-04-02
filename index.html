@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOALIE - Start Scene</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&family=Mitr:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mobile-screen">
+        <button id="lang-switch" class="lang-button">TH</button>
+        <div class="bg-items"></div>
+
+        <div id="start-scene" class="screen">
+            <div class="header-area">
+                <svg viewBox="0 0 500 200">
+                    <defs>
+                        <path id="curve" d="M 50,150 A 250,250 0 0,1 450,150" fill="transparent"/>
+                    </defs>
+                    <text class="goalie-text" font-family="'Rubik'" font-weight="900" text-anchor="middle">
+                        <textPath xlink:href="#curve" startOffset="50%">GOALIE</textPath>
+                    </text>
+                </svg>
+            </div>
+            <div class="visual-area">
+                <img src="capibaracoin.png" class="coin coin-1">
+                <img src="capibaracoin.png" class="coin coin-2">
+                <img src="capibaracoin.png" class="coin coin-3">
+                <img src="basket.png" class="basket-img">
+            </div>
+            <div class="star">
+                <span> ★ </span><span> ★ </span><span> ★ </span><span> ★ </span><span> ★ </span>
+            </div> 
+            <button id="btn-go" class="btn-start" data-th="เริ่มกันเลย" data-en="LET'S GO">LET'S GO</button>
+        </div> 
+
+        <div id="setup-scene" class="screen hidden">
+            <button class="btn-back" data-to="start-scene">‹</button>
+            <div class="header-area-s2">
+                <h1 class="title-s2" data-th="เลือกวิธี" data-en="CALCULATING">CALCULATING</h1>
+                <h1 class="title-s2" data-th="การคำนวณเงิน" data-en="SETUP!">SETUP!</h1>
+            </div>
+            <div class="button-group">
+                <button id="btn-manual" class="btn-choice" data-th="คำนวณเอง" data-en="I've got this">I've got this</button>
+                <button id="btn-auto" class="btn-choice" data-th="ให้เราช่วยนะ" data-en="Leave it to us">Leave it to us</button>
+            </div>
+            <div class="mascotcapi">
+                <img src="capi2.png" class="capi-1">
+            </div>
+        </div> 
+
+        <div id="auto-scene" class="screen hidden">
+            <button class="btn-back" data-to="setup-scene">‹</button>
+            <div class="content-wrapper">
+                <h1 class="title-auto" data-th="ให้เราช่วยนะ" data-en="Leave it to us">Leave it to us</h1>
+                <div class="input-card">
+                    <div class="input-group">
+                        <label class="input-label" data-th="กรอกสิ่งที่อยากได้" data-en="Enter what you want">Enter what you want</label>
+                        <input type="text" id="auto-item" class="input-field" data-th-ph="กรุณาระบุ..." data-en-ph="Enter your..." placeholder="Enter your...">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" data-th="กรอกราคาของสิ่งที่อยากได้" data-en="Enter the prices">Enter the prices</label>
+                        <input type="number" id="auto-price" class="input-field" data-th-ph="กรุณาระบุ..." data-en-ph="Enter your..." placeholder="Enter your...">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" data-th="กรอกรายได้ที่ได้" data-en="Enter your income">Enter your income</label>
+                        <input type="number" id="auto-income" class="input-field" data-th-ph="กรุณาระบุ..." data-en-ph="Enter your..." placeholder="Enter your...">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" data-th="กรอกรายได้เสริม" data-en="Enter side income">Enter side income</label>
+                        <input type="number" id="auto-extra" class="input-field" data-th-ph="กรุณาระบุราย..." data-en-ph="Enter your..." placeholder="Enter your...">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" data-th="เลือกจำนวนเดือนที่ต้องการ" data-en="Number of months">Number of months</label>
+                        <select id="month-select" class="input-field select-style"></select>
+                    </div>
+                    <button class="btn-calculate" id="btn-calc-action" data-th="คำนวณ" data-en="Calculate">Calculate</button>
+                </div>
+                <div style="height: 60px;"></div>
+            </div> 
+        </div> 
+
+        <div id="manual-scene" class="screen hidden">
+    <button class="btn-back" data-to="setup-scene">‹</button>
+    <div class="content-wrapper">
+        <h1 class="title-auto" data-th="คำนวณเอง" data-en="I've got this">I've got this</h1>
+        <div class="input-card">
+            <div class="input-group">
+                <label class="input-label" data-th="กรอกสิ่งที่อยากได้" data-en="Enter what you want">Enter what you want</label>
+                <input type="text" id="manual-item" class="input-field" data-th-ph="กรุณาระบุ..." data-en-ph="Enter your..." placeholder="Enter your...">
+            </div>
+            <div class="input-group">
+                <label class="input-label" data-th="กรอกราคาของสิ่งที่อยากได้" data-en="Enter the prices">Enter the prices</label>
+                <input type="number" id="manual-price" class="input-field" data-th-ph="กรุณาระบุราคา..." data-en-ph="Enter your..." placeholder="Enter your...">
+            </div>
+            <div class="input-group">
+                <label class="input-label" data-th="กรอกรายได้ที่ได้" data-en="Enter your income">Enter your income</label>
+                <input type="number" id="manual-income" class="input-field" data-th-ph="กรุณาระบุรายได้..." data-en-ph="Enter your..." placeholder="Enter your...">
+            </div>
+            <div class="input-group">
+                <label class="input-label" data-th="กรอกรายได้เสริม" data-en="Enter side income">Enter side income</label>
+                <input type="number" id="manual-extra" class="input-field" data-th-ph="กรุณาระบุรายได้เสริม..." data-en-ph="Enter your..." placeholder="Enter your...">
+            </div>
+            <div class="input-group">
+                <label class="input-label" data-th="กรอกจำนวนเงินที่อยากออมต่อเดือน" data-en="Enter amount to save">Enter amount to save</label>
+                <input type="number" id="manual-savings" class="input-field" data-th-ph="Ex.ต้องการเก็บ 50 กรอก 50" data-en-ph="Ex.Enter 50 for 50 Baht" placeholder="Ex.Enter 50 for 50 Baht">
+            </div>
+            <button id="btn-calc-manual" class="btn-calculate" data-th="คำนวณ" data-en="Calculate">Calculate</button>
+        </div>
+    </div> 
+</div>
+
+        <div id="calculated-scene" class="screen hidden">
+            <button class="btn-back" data-to="setup-scene">‹</button>
+            <div class="mascotcapi">
+                <img src="capi4.png" class="capi-2">
+            </div>
+    
+            <div class="calculated-container">
+                <h1 class="title-calculated" data-th="คำนวณเสร็จแล้ว!" data-en="Calculated !">Calculated !</h1>
+
+                <button id="btn-see-results" class="btn-start" data-th="ดูสรุปผล" data-en="See Results">See Results</button>
+            </div>
+        </div>
+
+        <div id="result-scene" class="screen hidden">
+            <button class="btn-back" data-to="calculated-scene">‹</button>
+            <div class="summary-header-badge" data-th="สรุปผล" data-en="Result">Result</div>
+    
+            <div class="result-card-container">
+            <div class="summary-row">
+                <span class="summary-label" data-th="สิ่งที่อยากได้ :" data-en="My wishlist :">My wishlist :</span>
+                <span id="res-item-name" class="summary-value">-</span>
+            </div>
+
+            <div class="summary-row">
+                <span class="summary-label" data-th="ราคาของสิ่งที่อยากได้ :" data-en="The price :">The price :</span>
+                <span id="res-price" class="summary-value">-</span>
+            </div>
+
+            <div class="summary-row">
+                <span class="summary-label" data-th="จำนวนเดือน :" data-en="Months :">Months :</span>
+                <span id="res-months" class="summary-value">-</span>
+            </div>
+
+            <div class="summary-row highlight">
+                <span class="summary-label" data-th="ออมต่อเดือน :" data-en="Monthly target :">Monthly target :</span>
+                <span id="res-savings" class="summary-value">-</span>
+            </div>
+            <button id="btn-save-img" class="btn-save-yellow" data-th="บันทึกเป็นรูปภาพ" data-en="Save as Image">Save as Image</button>
+        </div>
+    </div> 
+<script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</body>
+</html>
